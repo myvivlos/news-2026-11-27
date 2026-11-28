@@ -56,6 +56,10 @@ function validatePngHeader(bytes: Buffer): void {
   }
 }
 
+function report(version: string, outputPath: string, size: number): void {
+  console.log(`make.fun news-image ${version} · ${outputPath} · ${size} bytes`);
+}
+
 function main(): void {
   const sourcePath = fileURLToPath(new URL(ENTRY_FILENAME, import.meta.url));
   const bytes = readFileSync(sourcePath);
@@ -78,7 +82,7 @@ function main(): void {
   const outputPath = join(outputDir, ENTRY_FILENAME);
   writeFileSync(outputPath, bytes);
 
-  console.log(`${ENTRY_VERSION}: ${outputPath} (${bytes.length} bytes)`);
+  report(ENTRY_VERSION, outputPath, bytes.length);
 }
 
 main();
