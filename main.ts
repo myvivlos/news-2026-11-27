@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ENTRY_FILENAME = "entry.png";
+const ENTRY_VERSION = "27 November 2026 front page";
 const DEFAULT_OUTPUT_DIR = "/output";
 const MAX_BYTES = 1_048_576;
 const MAX_DIMENSION = 1024;
@@ -77,7 +78,7 @@ function main(): void {
   const outputPath = join(outputDir, ENTRY_FILENAME);
   writeFileSync(outputPath, bytes);
 
-  console.log(`${outputPath} (${bytes.length} bytes)`);
+  console.log(`${ENTRY_VERSION}: ${outputPath} (${bytes.length} bytes)`);
 }
 
 main();
